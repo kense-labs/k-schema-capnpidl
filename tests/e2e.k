@@ -11,5 +11,7 @@ fn main() {
     let gap = "struct Record {\n  id @0 :UInt64;\n  body @2 :Text;\n}";
     let rc_g = schema_capnpidl::generate_struct(gap, st);
     assert(rc_g == 2 && schema_capnpidl::capnpidl_diagnostic(rc_g) == "non_contiguous_ordinal");
+    assert(schema_capnpidl::generate_struct("struct R {\n  a @0 :BogusType;\n}", st) == 3);
+    assert(schema_capnpidl::capnpidl_diagnostic(3) == "unknown_capnp_type");
     print("E2E OK");
 }
