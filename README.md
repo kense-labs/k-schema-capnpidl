@@ -1,6 +1,6 @@
 # k-schema-capnpidl
 
-K0395 · 对象模式生成 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0395 · 对象模式生成 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 Cap'n Proto 对象模式解析与布局生成器，严格核验字段序号 @0, @1, ..., @(N-1) 连续无间隙且不重复，计算数据字与指针槽位。
 
@@ -11,7 +11,7 @@ Cap'n Proto 对象模式解析与布局生成器，严格核验字段序号 @0, 
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import schema_capnpidl;`：
 
 ```sh
-k add kense-labs/k-schema-capnpidl --version "^0.1.0"
+k add kense-labs/k-schema-capnpidl --version "^0.1.1"
 k lock
 k audit
 ```
