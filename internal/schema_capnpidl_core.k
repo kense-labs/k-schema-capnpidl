@@ -1,4 +1,4 @@
-namespace core;
+namespace schema_capnpidl_core;
 
 import std;
 

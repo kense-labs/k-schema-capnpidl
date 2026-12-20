@@ -1,7 +1,7 @@
 namespace schema_capnpidl;
 
 import std;
-import .internal.core;
+import .internal.schema_capnpidl_core;
 
 struct CapnpStruct {
     name:          u8[..23] = "",
@@ -42,15 +42,15 @@ fn generate_struct(idl: const u8[:], out: CapnpStruct&) -> i64 {
             if !ok_c { return 1; }
             let fname, ord_tok, ok_sp = split_once(trim(lhs), ' ');
             if !ok_sp || fname.len == 0 { return 1; }
-            let ord, ok_o = core::parse_ordinal(trim(ord_tok));
+            let ord, ok_o = schema_capnpidl_core::parse_ordinal(trim(ord_tok));
             if !ok_o { return 1; }
             if ord != next.field_count {
                 return 2;
             }
             let ct = trim(t_raw);
-            if core::is_pointer_type(ct) {
+            if schema_capnpidl_core::is_pointer_type(ct) {
                 next.pointer_slots += 1;
-            } else if core::is_data_type(ct) {
+            } else if schema_capnpidl_core::is_data_type(ct) {
                 next.data_words += 1;
             } else {
                 return 3;
