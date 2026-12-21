@@ -2,7 +2,7 @@ namespace schema_capnpidl_core;
 
 import std;
 
-fn parse_ordinal(tok: const u8[:]) -> i64, bool {
+inline fn parse_ordinal(tok: const u8[:]) -> i64, bool {
     if tok.len < 2 || tok[0] != 64 { return -1, false; }
     var acc: i64 = 0;
     for i in 1..tok.len {
@@ -12,10 +12,10 @@ fn parse_ordinal(tok: const u8[:]) -> i64, bool {
     return acc, true;
 }
 
-fn is_pointer_type(t: const u8[:]) -> bool {
+inline fn is_pointer_type(t: const u8[:]) -> bool {
     return t == "Text" || t == "Data";
 }
 
-fn is_data_type(t: const u8[:]) -> bool {
+inline fn is_data_type(t: const u8[:]) -> bool {
     return t == "Bool" || t == "Int32" || t == "Int64" || t == "UInt64";
 }
